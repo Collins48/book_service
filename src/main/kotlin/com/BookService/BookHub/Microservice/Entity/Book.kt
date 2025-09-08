@@ -17,12 +17,12 @@ data class Book(
     val bookId: Long? = null,
 
     @Column(nullable = false)
-    val title: String,
+    var title: String,
     @Column(nullable = false)
-    val author: String,
+    var author: String,
     @Column(nullable = false)
-    val price: BigDecimal,
+    var price: BigDecimal,
     val pages: Int,
-    val year: Int,
+    var year: Int,
 
     )
