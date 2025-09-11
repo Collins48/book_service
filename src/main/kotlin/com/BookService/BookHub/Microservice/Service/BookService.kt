@@ -2,10 +2,9 @@ package com.BookService.BookHub.Microservice.Service
 
 import com.BookService.BookHub.Microservice.Entity.Book
 import com.BookService.BookHub.Microservice.Repository.BookRepository
-import jakarta.persistence.EntityNotFoundException
-import jakarta.transaction.Transactional
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service
+import java.math.BigDecimal
 
 @Service
 class BookService(private val bookRepository: BookRepository) {
@@ -36,7 +35,6 @@ class BookService(private val bookRepository: BookRepository) {
 
         existingBook.title = updatedBook.title
         existingBook.author = updatedBook.author
-        existingBook.year = updatedBook.year
         existingBook.price = updatedBook.price
 
         return bookRepository.save(existingBook)
@@ -55,5 +53,12 @@ class BookService(private val bookRepository: BookRepository) {
         return bookRepository.findByAuthor(author)
     }
 
+    fun findByPriceBetween(min: BigDecimal, max: BigDecimal): List<Book> {
+        return bookRepository.findByPriceBetween(min, max)
+    }
+
+    fun findByTitle(title: String): List<Book>{
+        return bookRepository.findByTitle(title)
+    }
 
 }
